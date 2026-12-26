@@ -1,7 +1,7 @@
-namma.exe
-namma
+/namma.exe
+/namma
 *.exe
-dist/
+/dist/
 coverage.out
 .DS_Store
 *.log
