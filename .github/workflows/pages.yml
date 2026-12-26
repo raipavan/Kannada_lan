@@ -15,8 +15,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  build-playground:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      pages_enabled: ${{ steps.pages.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,21 +38,29 @@ jobs:
           GOOS=js GOARCH=wasm go build -ldflags="-s -w" -o internal/playground/static/namma.wasm ./cmd/wasm
 
       - name: Configure Pages
+        id: pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
+
+      - name: Report Pages setup hint
+        if: steps.pages.outcome != 'success'
+        run: |
+          echo "::notice title=GitHub Pages not enabled yet::WASM playground built cleanly. To deploy online, enable Settings -> Pages -> Source: GitHub Actions and re-run this workflow."
 
       - name: Upload Pages artifact
+        if: steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
           path: internal/playground/static
 
-  deploy:
+  deploy-playground:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    timeout-minutes: 10
+    needs: build-playground
+    if: needs.build-playground.outputs.pages_enabled == 'true'
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

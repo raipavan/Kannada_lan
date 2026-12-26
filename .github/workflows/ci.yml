@@ -6,9 +6,17 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -23,7 +31,9 @@ jobs:
             cp "$GOROOT/misc/wasm/wasm_exec.js" internal/playground/static/wasm_exec.js
           fi
           GOOS=js GOARCH=wasm go build -ldflags="-s -w" -o internal/playground/static/namma.wasm ./cmd/wasm
-      - name: Run tests
-        run: go test -v ./...
+      - name: Vet
+        run: go vet ./...
+      - name: Run tests with race detector
+        run: go test -race -v ./...
       - name: Build native binary
         run: go build -ldflags="-s -w" -o namma ./cmd/namma
