@@ -61,6 +61,16 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Copy wasm_exec.js and build WASM engine
+        run: |
+          GOROOT=$(go env GOROOT)
+          if [ -f "$GOROOT/lib/wasm/wasm_exec.js" ]; then
+            cp "$GOROOT/lib/wasm/wasm_exec.js" internal/playground/static/wasm_exec.js
+          else
+            cp "$GOROOT/misc/wasm/wasm_exec.js" internal/playground/static/wasm_exec.js
+          fi
+          GOOS=js GOARCH=wasm go build -ldflags="-s -w" -o internal/playground/static/namma.wasm ./cmd/wasm
+
       - name: Cross-compile Namma binary (${{ matrix.target }})
         run: |
           BIN_DIR="extensions/vscode-namma-kannada/bin/${{ matrix.target }}"
