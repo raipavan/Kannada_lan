@@ -1,75 +1,84 @@
 # Namma Kannada (ನಮ್ಮ ಕನ್ನಡ) — VS Code Extension
 
-Language support for **Namma Kannada** (`.nk`), a dual-script Kanglish and Kannada programming language.
+Full IDE support for **Namma Kannada** (`.nk`), the dual-script **Kanglish** and **Kannada (ಕನ್ನಡ)** programming language built to make learning to code intuitive and joyful.
 
-Repository: https://github.com/raipavan/Kannada_lan
+- **Online Playground:** https://raipavan.github.io/Kannada_lan/
+- **GitHub Repository:** https://github.com/raipavan/Kannada_lan
 
 ## Features
 
-- File association for `.nk` files (`Namma Kannada`, `namma`, `ನಮ್ಮ ಕನ್ನಡ`)
-- Dual-script syntax highlighting for Kanglish and Kannada Unicode:
-  - Control flow & structure keywords (`idu`/`ಇದು`, `ondvele`/`ಒಂದುವೇಳೆ`, `aadre`/`ಆದರೆ`, `athava_ondvele`/`ಅಥವಾ_ಒಂದುವೇಳೆ`, `illandre`/`ಇಲ್ಲಂದ್ರೆ`, `illadidre`/`ಇಲ್ಲದಿದ್ದರೆ`, `iruvavaregu`/`ಇರುವವರೆಗೆ`, `prati`/`ಪ್ರತಿ`, `olage`/`ಒಳಗೆ`, `kelsa`/`ಕೆಲಸ`, `karya`/`ಕಾರ್ಯ`, `vapas`/`ವಾಪಸ್`, `nillisu`/`ನಿಲ್ಲಿಸು`, `munduvari`/`ಮುಂದುವರಿ`)
-  - Logical operators (`mattu`/`ಮತ್ತು`, `athava`/`ಅಥವಾ`, `alla`/`ಅಲ್ಲ`)
-  - Boolean & null literals (`sari`/`ಸರಿ`, `nija`/`ನಿಜ`, `tappu`/`ತಪ್ಪು`, `sullu`/`ಸುಳ್ಳು`, `khali`/`ಖಾಲಿ`)
-  - All 19 built-in functions (`helu`/`ಹೇಳು`, `kelu`/`ಕೇಳು`, `udda`/`ಉದ್ದ`, `shreni`/`ಶ್ರೇಣಿ`, `sankhye`/`ಸಂಖ್ಯೆ`, `pada`/`ಪದ`, `vidha`/`ವಿಧ`, `serisu`/`ಸೇರಿಸು`, `tege`/`ತೆಗೆ`, `purnanka`/`ಪೂರ್ಣಾಂಕ`, `dodda`/`ದೊಡ್ಡ`, `chikka`/`ಚಿಕ್ಕ`, `motta`/`ಮೊತ್ತ`, `vibhajisu`/`ವಿಭಜಿಸು`, `jodisu`/`ಜೋಡಿಸು`, `badalisu`/`ಬದಲಿಸು`, `ultha`/`ಉಲ್ಟಾ`, `kramabaddha`/`ಕ್ರಮಬದ್ಧ`, `yadrichhika`/`ಯಾದೃಚ್ಛಿಕ`)
-  - Function definition names after `kelsa`/`karya`/`ಕೆಲಸ`/`ಕಾರ್ಯ`
-  - ASCII (`0-9`) and Kannada (`೦-೯`) numerals, including decimals
-  - Single- and double-quoted strings with escapes (`\n`, `\t`, `\\`, `\"`, `\'`)
-  - `#` line comments and operators (`==`, `!=`, `<=`, `>=`, `+=`, `-=`, `+`, `-`, `*`, `/`, `%`, `<`, `>`, `=`)
-- Language configuration: `#` comment toggling, bracket matching/auto-closing, surrounding pairs, and Python-like `:` indentation rules.
+- **Syntax Highlighting & Language Config** — Dual-script highlighting for Kanglish and Kannada Unicode keywords, operators, numerals (`0-9` and `೦-೯`), strings, comments, and all 19 built-ins, plus auto-closing pairs and Python-style `:` indentation.
+- **Language Server (LSP)** — Connects automatically to `namma lsp` for live bilingual diagnostics and IDE intelligence with configurable error language (`both`, `kn`, or `en`).
+- **One-Click Runner** — Run the active `.nk` file from the editor title play button, the status bar (`▶ Namma`), Command Palette, or `Ctrl+Alt+N` (`Cmd+Alt+N` on macOS).
+- **Bytecode Disassembler** — Inspect compiled Namma VM bytecode side-by-side (`Namma: Show Bytecode`).
+- **Dual-Script Conversion** — Convert an entire `.nk` file between Kanglish and Kannada Unicode script in one click (`namma convert`).
+- **20 Bilingual Code Snippets** — Beginner-friendly templates for `ondvele`/`ಒಂದುವೇಳೆ`, `iruvavaregu`/`ಇರುವವರೆಗೆ`, `prati_shreni`/`ಪ್ರತಿ_ಶ್ರೇಣಿ`, `kelsa`/`ಕೆಲಸ`, `patti`/`ಪಟ್ಟಿ`, `nighantu`/`ನಿಘಂಟು`, a number guessing game, and more.
 
-## Local Testing in VS Code
+> **Demo Preview**
+>
+> ![Running Namma Kannada in VS Code — Demo GIF placeholder](https://raipavan.github.io/Kannada_lan/assets/vscode-demo.gif)
+>
+> ![Switching between Kanglish and Kannada script — GIF placeholder](https://raipavan.github.io/Kannada_lan/assets/vscode-convert.gif)
 
-### Option 1: Extension Development Host (`F5`)
+## Commands
 
-1. Open `extensions/vscode-namma-kannada` in VS Code.
-2. Press `F5` to launch a new **Extension Development Host** window.
-3. Open or create any `.nk` file to verify syntax highlighting and indentation.
+| Command | Title | Shortcut / Location |
+| --- | --- | --- |
+| `namma.run` | **Namma: Run File** | `Ctrl+Alt+N` / `Cmd+Alt+N`, Editor Title Bar, Status Bar |
+| `namma.showBytecode` | **Namma: Show Bytecode** | Editor Context Menu, Command Palette |
+| `namma.convertToKannada` | **Namma: Convert to Kannada Script (ಕನ್ನಡ)** | Editor Context Menu, Command Palette |
+| `namma.convertToKanglish` | **Namma: Convert to Kanglish** | Editor Context Menu, Command Palette |
+| `namma.openPlayground` | **Namma: Open Playground** | Command Palette |
 
-### Option 2: Install Locally into `~/.vscode/extensions/`
+## Extension Settings
 
-Copy the extension directory into your local VS Code extensions folder:
+| Setting | Default | Description |
+| --- | --- | --- |
+| `namma.path` | `""` | Custom path to the `namma` / `namma.exe` CLI binary. When empty, the extension uses its bundled platform binary, falling back to `namma` on `PATH`. |
+| `namma.errorLanguage` | `"both"` | Diagnostic language: `"both"` (bilingual), `"kn"` (Kannada only), or `"en"` (English only). |
+| `namma.trace.server` | `"off"` | Trace LSP traffic (`"off"`, `"messages"`, or `"verbose"`). |
 
-**macOS / Linux:**
-```bash
-cp -r extensions/vscode-namma-kannada ~/.vscode/extensions/namma-kannada
-```
+## Binary Resolution Order
 
-**Windows (PowerShell):**
-```powershell
-Copy-Item -Recurse -Force "extensions/vscode-namma-kannada" "$env:USERPROFILE\.vscode\extensions\namma-kannada"
-```
+When starting the language server or running commands, the extension searches for the Namma Kannada CLI in order:
 
-Reload VS Code (`Ctrl+Shift+P` / `Cmd+Shift+P` -> **Developer: Reload Window**).
+1. Custom path specified in `namma.path` (if set and the file exists).
+2. Bundled platform binary at `bin/<platform>-<arch>/namma` (or `namma.exe` on Windows).
+3. `namma` on your system `PATH`.
 
-## Packaging & Publishing with `@vscode/vsce`
+If no binary is found, you'll see a friendly prompt with shortcuts to open settings or launch the zero-install [Online Playground](https://raipavan.github.io/Kannada_lan/).
 
-Install `vsce` (if not already installed):
+## Example Snippets
 
-```bash
-npm install -g @vscode/vsce
-```
+Type either the Kanglish or Kannada prefix in any `.nk` file and press `Tab`:
 
-Package a `.vsix` file from inside `extensions/vscode-namma-kannada`:
+- `helu` / `ಹೇಳು` — Print output
+- `ondvele` / `ಒಂದುವೇಳೆ` — `if` block
+- `ondvele_illandre` / `ಒಂದುವೇಳೆ_ಇಲ್ಲಂದ್ರೆ` — `if / else` block
+- `ondvele_athava` / `ಒಂದುವೇಳೆ_ಅಥವಾ` — `if / elif / else` chain
+- `iruvavaregu` / `ಇರುವವರೆಗೆ` — `while` loop
+- `prati_shreni` / `ಪ್ರತಿ_ಶ್ರೇಣಿ` — `for` loop with `shreni()`
+- `kelsa` / `ಕೆಲಸ` — Function definition
+- `uhisu_ata` / `ಊಹೆ_ಆಟ` — Complete number guessing game
+
+## Development
 
 ```bash
 cd extensions/vscode-namma-kannada
-vsce package
+npm install
+npm run compile
 ```
 
-You can install the generated `.vsix` locally:
+Press `F5` in VS Code to launch an Extension Development Host window.
+
+### Packaging
 
 ```bash
-code --install-extension namma-kannada-0.1.0.vsix
-```
-
-To publish to the VS Code Marketplace:
-
-```bash
-vsce login namma-kannada
-vsce publish
+npm run compile
+npx vsce package
+code --install-extension namma-kannada-0.2.0.vsix
 ```
 
 ## License
 
-MIT
+[MIT](LICENSE)

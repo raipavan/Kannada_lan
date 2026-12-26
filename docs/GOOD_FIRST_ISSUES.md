@@ -100,3 +100,12 @@ Welcome! These 10 self-contained tasks are designed so you can make a meaningful
 - **Acceptance criteria:**
   - All existing VM and runtime error semantics remain unchanged (line/column numbers preserved).
   - `go test -v ./internal/compiler/...` and `go test -v ./...` pass.
+
+### 11. Add string interpolation (`"ನಮಸ್ಕಾರ {ಹೆಸರು}"`) (v0.3)
+- **Estimate:** 60–90 min
+- **Files to edit:** `internal/lexer/lexer.go`, `internal/parser/parser.go`, `internal/compiler/compiler.go`, `internal/vm/vm_test.go`, `docs/LANGUAGE_SPEC.md`
+- **What to do:** Support embedded `{expr}` expressions inside double-quoted strings (desugaring to string concatenation + `pada()`), keeping `{{` and `}}` escapes supported.
+- **Acceptance criteria:**
+  - Works with both Kannada and Kanglish identifiers and expressions inside `{...}`.
+  - Unclosed `{` returns a clear bilingual error.
+  - All existing tests and `internal/convert` round-trip tests pass.

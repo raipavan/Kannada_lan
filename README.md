@@ -73,6 +73,20 @@ Choose error message language (`both` | `kn` | `en`):
 # Open http://localhost:8080
 ```
 
+### Convert Between Kannada & Kanglish (`namma convert`)
+Switch an entire `.nk` file between native Kannada Unicode and Kanglish while leaving strings, comments, and user variable names untouched:
+```powershell
+.\namma.exe convert --to kanglish examples\kannada\04_factorial.nk
+.\namma.exe convert --to kn examples\kanglish\04_factorial.nk --write
+# Optional numeral conversion: --digits keep|kn|ascii
+.\namma.exe convert --to kn --digits kn examples\kanglish\03_maggi.nk
+# Pipe straight into the VM:
+.\namma.exe convert --to kanglish examples\kannada\04_factorial.nk | .\namma.exe run -
+```
+
+### Language Server (`namma lsp`)
+`namma.exe lsp` runs a dependency-free LSP server over stdio with live bilingual diagnostics, Kanglish→Kannada autocomplete (type `helu`, pick `ಹೇಳು`), bilingual hover docs, signature help, outline symbols, and go-to-definition — works in VS Code, Neovim, Zed, and Helix.
+
 ---
 
 ## Side-by-Side Example
@@ -139,7 +153,16 @@ See [docs/LANGUAGE_SPEC.md](docs/LANGUAGE_SPEC.md) for the full specification an
 
 ## VS Code Extension | VS ಕೋಡ್ ಎಕ್ಸ್‌ಟೆನ್ಶನ್
 
-Syntax highlighting for `.nk` files (both Kannada Unicode and Kanglish keywords, comments, strings, and Kannada numerals `೦`–`೯`) is available in [`extensions/vscode-namma-kannada/`](extensions/vscode-namma-kannada/).
+Install the **Namma Kannada** extension from [`extensions/vscode-namma-kannada/`](extensions/vscode-namma-kannada/) for a zero-setup coding experience:
+
+- **Syntax highlighting** for Kannada Unicode + Kanglish keywords, built-ins, comments, and Kannada numerals (`೦`–`೯`)
+- **Live bilingual error squiggles** via bundled `namma lsp`
+- **Kanglish → Kannada autocomplete** (type `helu`, pick `ಹೇಳು` — no Kannada keyboard needed!)
+- **Hover documentation & signature help** in Kannada + English
+- **20 dual-script code snippets**, **▶ Run button** (`Ctrl+Alt+N`), **Show Bytecode**, and **Convert to Kannada / Kanglish** commands
+- **Zero-install VSIX packages** bundle the matching platform `namma` binary (Windows, Linux, macOS)
+
+> **Build locally:** See [`extensions/vscode-namma-kannada/README.md`](extensions/vscode-namma-kannada/README.md) (`npm install && npm run compile`, then press **F5** in VS Code).
 
 ## Contribute in 5 Minutes | 5 ನಿಮಿಷಗಳಲ್ಲಿ ಕೊಡುಗೆ ನೀಡಿ
 

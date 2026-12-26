@@ -1,28 +1,38 @@
 {
   "name": "namma-kannada",
   "displayName": "Namma Kannada (ನಮ್ಮ ಕನ್ನಡ)",
-  "description": "Syntax highlighting and language configuration for Namma Kannada (.nk), a dual-script Kanglish and Kannada programming language.",
-  "version": "0.1.0",
+  "description": "Full IDE support, LSP diagnostics, snippets, script conversion, and one-click runner for Namma Kannada (.nk) — the dual-script Kanglish and Kannada programming language.",
+  "version": "0.2.0",
   "publisher": "namma-kannada",
   "license": "MIT",
+  "icon": "icons/namma-icon.png",
+  "homepage": "https://raipavan.github.io/Kannada_lan/",
   "repository": {
     "type": "git",
     "url": "https://github.com/raipavan/Kannada_lan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/raipavan/Kannada_lan/issues"
   },
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Education"
   ],
   "keywords": [
     "kannada",
+    "ಕನ್ನಡ",
     "kanglish",
-    "namma-kannada",
-    "nk",
-    "programming-language",
-    "syntax-highlighting"
+    "india",
+    "learn-to-code",
+    "programming-language"
   ],
+  "activationEvents": [
+    "onLanguage:namma-kannada"
+  ],
+  "main": "./dist/extension.js",
   "contributes": {
     "languages": [
       {
@@ -44,6 +54,124 @@
         "scopeName": "source.namma",
         "path": "./syntaxes/namma.tmLanguage.json"
       }
-    ]
+    ],
+    "snippets": [
+      {
+        "language": "namma-kannada",
+        "path": "./snippets/namma.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "namma.run",
+        "title": "Run File",
+        "category": "Namma",
+        "icon": "$(play)"
+      },
+      {
+        "command": "namma.showBytecode",
+        "title": "Show Bytecode",
+        "category": "Namma"
+      },
+      {
+        "command": "namma.convertToKannada",
+        "title": "Convert to Kannada Script (ಕನ್ನಡ)",
+        "category": "Namma"
+      },
+      {
+        "command": "namma.convertToKanglish",
+        "title": "Convert to Kanglish",
+        "category": "Namma"
+      },
+      {
+        "command": "namma.openPlayground",
+        "title": "Open Playground",
+        "category": "Namma"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "namma.run",
+          "when": "resourceLangId == namma-kannada",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "namma.showBytecode",
+          "when": "editorLangId == namma-kannada",
+          "group": "namma@1"
+        },
+        {
+          "command": "namma.convertToKannada",
+          "when": "editorLangId == namma-kannada",
+          "group": "namma@2"
+        },
+        {
+          "command": "namma.convertToKanglish",
+          "when": "editorLangId == namma-kannada",
+          "group": "namma@3"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "namma.run",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorLangId == namma-kannada"
+      }
+    ],
+    "configuration": {
+      "title": "Namma Kannada",
+      "properties": {
+        "namma.path": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the Namma Kannada CLI binary (namma / namma.exe). Leave empty to use the bundled binary or fall back to PATH."
+        },
+        "namma.errorLanguage": {
+          "type": "string",
+          "enum": [
+            "both",
+            "kn",
+            "en"
+          ],
+          "enumDescriptions": [
+            "Show bilingual Kannada and English diagnostics.",
+            "Show Kannada-only diagnostics.",
+            "Show English-only diagnostics."
+          ],
+          "default": "both",
+          "description": "Language used for Namma Kannada compiler, runtime, and LSP error messages."
+        },
+        "namma.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces communication between VS Code and the Namma Kannada language server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
   }
 }

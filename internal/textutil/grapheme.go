@@ -17,6 +17,7 @@ const (
 // Unicode vowel-sign compositions so input from different IMEs (Nudi, Baraha,
 // Google Input Tools, OS keyboards) produces identical tokens.
 func NormalizeKannadaNFC(s string) string {
+	s = strings.TrimPrefix(s, "\uFEFF")
 	s = strings.ReplaceAll(s, "\r\n", "\n")
 	s = strings.ReplaceAll(s, "\r", "\n")
 	// Order matters: longest sequences first.

@@ -7,3 +7,7 @@ coverage.out
 *.log
 internal/playground/static/namma.wasm
 internal/playground/static/wasm_exec.js
+extensions/vscode-namma-kannada/node_modules/
+extensions/vscode-namma-kannada/dist/
+extensions/vscode-namma-kannada/bin/
+*.vsix

@@ -32,7 +32,7 @@ func TestNormalizeKannadaDigits(t *testing.T) {
 }
 
 func TestNormalizeKannadaNFC(t *testing.T) {
-	decomposed := "ಕ\u0CC6\u0CD5ಸ\r\n" // ಕೆ + ೕ -> ಕೇ
+	decomposed := "\uFEFFಕ\u0CC6\u0CD5ಸ\r\n" // BOM + ಕೆ + ೕ -> ಕೇ
 	want := "ಕ\u0CC7ಸ\n"
 	if got := NormalizeKannadaNFC(decomposed); got != want {
 		t.Fatalf("got %q, want %q", got, want)

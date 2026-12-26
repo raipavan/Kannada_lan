@@ -1,0 +1,146 @@
+name: VS Code Extension
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "extensions/vscode-namma-kannada/**"
+      - "cmd/**"
+      - "internal/**"
+      - ".github/workflows/extension.yml"
+    tags:
+      - "v*"
+  pull_request:
+    paths:
+      - "extensions/vscode-namma-kannada/**"
+      - "cmd/**"
+      - "internal/**"
+      - ".github/workflows/extension.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build VSIX (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: win32-x64
+            goos: windows
+            goarch: amd64
+            bin: namma.exe
+          - target: linux-x64
+            goos: linux
+            goarch: amd64
+            bin: namma
+          - target: linux-arm64
+            goos: linux
+            goarch: arm64
+            bin: namma
+          - target: darwin-x64
+            goos: darwin
+            goarch: amd64
+            bin: namma
+          - target: darwin-arm64
+            goos: darwin
+            goarch: arm64
+            bin: namma
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Cross-compile Namma binary (${{ matrix.target }})
+        run: |
+          BIN_DIR="extensions/vscode-namma-kannada/bin/${{ matrix.target }}"
+          mkdir -p "$BIN_DIR"
+          GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -ldflags="-s -w" -o "$BIN_DIR/${{ matrix.bin }}" ./cmd/namma
+          if [ "${{ matrix.goos }}" != "windows" ]; then
+            chmod +x "$BIN_DIR/${{ matrix.bin }}"
+          fi
+          ls -lh "$BIN_DIR"
+
+      - name: Install dependencies and compile extension
+        working-directory: extensions/vscode-namma-kannada
+        run: npm ci && npm run compile
+
+      - name: Package VSIX (${{ matrix.target }})
+        working-directory: extensions/vscode-namma-kannada
+        run: npx vsce package --target ${{ matrix.target }}
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: namma-kannada-vsix-${{ matrix.target }}
+          path: extensions/vscode-namma-kannada/*.vsix
+          if-no-files-found: error
+
+  publish:
+    name: Publish Extension & Release Assets
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Download all VSIX artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: namma-kannada-vsix-*
+          path: vsix-artifacts
+          merge-multiple: true
+
+      - name: List VSIX packages
+        run: ls -lh vsix-artifacts
+
+      - name: Publish to VS Code Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -n "$VSCE_PAT" ]; then
+            for vsix in vsix-artifacts/*.vsix; do
+              echo "Publishing $vsix to VS Code Marketplace..."
+              npx --yes @vscode/vsce publish --packagePath "$vsix" -p "$VSCE_PAT"
+            done
+          else
+            echo "VSCE_PAT secret is not set; skipping VS Code Marketplace publish."
+          fi
+
+      - name: Publish to Open VSX Registry
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            for vsix in vsix-artifacts/*.vsix; do
+              echo "Publishing $vsix to Open VSX..."
+              npx --yes ovsx publish "$vsix" -p "$OVSX_PAT"
+            done
+          else
+            echo "OVSX_PAT secret is not set; skipping Open VSX publish."
+          fi
+
+      - name: Attach VSIX files to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: vsix-artifacts/*.vsix

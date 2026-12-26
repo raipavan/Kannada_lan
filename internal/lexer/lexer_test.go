@@ -68,3 +68,35 @@ func TestTabIndentationRejected(t *testing.T) {
 		t.Fatalf("expected LexError, got %s", err.Kind)
 	}
 }
+
+func TestTokenRuneOffsets(t *testing.T) {
+	src := "# leading comment\nಇದು x = ೧೨ + \"ಹಲೋ\"\n\nಒಂದುವೇಳೆ x >= 10:\n    ಹೇಳು(x)\n"
+	toks, err := Tokenize(src)
+	if err != nil {
+		t.Fatalf("unexpected lex error: %v", err)
+	}
+	runes := []rune(src)
+	for _, tk := range toks {
+		switch tk.Type {
+		case token.NEWLINE, token.INDENT, token.DEDENT, token.EOF:
+			if tk.RuneStart != 0 || tk.RuneEnd != 0 {
+				t.Errorf("synthetic token %s should have 0..0 offsets, got %d..%d", tk.Type, tk.RuneStart, tk.RuneEnd)
+			}
+			continue
+		}
+		if tk.RuneStart < 0 || tk.RuneEnd <= tk.RuneStart || tk.RuneEnd > len(runes) {
+			t.Fatalf("invalid offsets for token %+v (len=%d)", tk, len(runes))
+		}
+		got := string(runes[tk.RuneStart:tk.RuneEnd])
+		if tk.Type == token.STRING {
+			want := `"` + tk.Lexeme + `"`
+			if got != want {
+				t.Errorf("STRING slice = %q, want %q", got, want)
+			}
+			continue
+		}
+		if got != tk.Lexeme {
+			t.Errorf("token %s slice = %q, want lexeme %q", tk.Type, got, tk.Lexeme)
+		}
+	}
+}

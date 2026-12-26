@@ -103,3 +103,21 @@ Every instruction carries a source `(Line, Col)` span for accurate runtime error
 | `ultha` | `ಉಲ್ಟಾ` | `ultha(str \| list)` | Reverses string by Kannada akshara graphemes or returns a reversed copy of a list |
 | `kramabaddha` | `ಕ್ರಮಬದ್ಧ` | `kramabaddha(list)` | Returns a sorted copy of a list of numbers or strings |
 | `yadrichhika` | `ಯಾದೃಚ್ಛಿಕ` | `yadrichhika(min, max)` | Returns a random integer in `[min, max]` inclusive |
+
+## 8. Script Converter & Language Server (`v0.2`)
+
+### 8.1 Script Converter (`namma convert`)
+Converts keywords, literals, and built-in function names between Kannada Unicode (`--to kn`) and Romanized Kanglish (`--to kanglish`), preserving 1:1 aliases (e.g., `karya` ↔ `ಕಾರ್ಯ`, `illadidre` ↔ `ಇಲ್ಲದಿದ್ದರೆ`), comments, strings, whitespace, and user identifiers.
+- Supports optional numeral conversion via `--digits keep|kn|ascii`.
+- Supports `--stdin` (read from stdin) and `--write` (update file in place).
+- Known limitation: a user variable named identically to a built-in (e.g., `pada`) is also converted because conversion operates on tokens without scope analysis.
+
+### 8.2 Language Server (`namma lsp`)
+A zero-dependency JSON-RPC 2.0 LSP server over stdio (`Content-Length` framing) providing:
+- Live bilingual diagnostics (`initializationOptions.errorLanguage`: `both` | `kn` | `en`) with accurate UTF-16 ranges for Kannada lines
+- Dual-script completion (type Kanglish like `helu` to pick Kannada `ಹೇಳು`, plus user functions/variables)
+- Bilingual hover docs and signature help backed by the shared `internal/docs` catalog
+- Document outline (`documentSymbol`) and same-file go-to-definition (`definition`)
+
+### 8.3 Shared Catalog & Anti-Drift Guard
+All keywords, literals, and built-ins are documented in `internal/docs/catalog.go`, guarded by `internal/docs/catalog_test.go` so `token`, `compiler`, and the VS Code TextMate grammar stay in sync.

@@ -63,11 +63,13 @@ const (
 )
 
 type Token struct {
-	Type   TokenType
-	Lexeme string
-	NumVal float64
-	Line   int
-	Col    int
+	Type      TokenType
+	Lexeme    string
+	NumVal    float64
+	Line      int
+	Col       int
+	RuneStart int
+	RuneEnd   int
 }
 
 var keywords = map[string]TokenType{
@@ -143,4 +145,13 @@ var keywords = map[string]TokenType{
 func LookupKeyword(word string) (TokenType, bool) {
 	tt, ok := keywords[textutil.NormalizeKannadaNFC(word)]
 	return tt, ok
+}
+
+// AllKeywords returns a shallow copy of every registered keyword spelling.
+func AllKeywords() map[string]TokenType {
+	out := make(map[string]TokenType, len(keywords))
+	for k, v := range keywords {
+		out[k] = v
+	}
+	return out
 }

@@ -31,10 +31,13 @@ func Tokenize(rawSource string) ([]token.Token, *diag.NammaError) {
 	var tokens []token.Token
 	indentStack := []int{0}
 	bracketDepth := 0
+	lineStartOffset := 0
 
 	for lineIdx, lineText := range lines {
 		lineNum := lineIdx + 1
 		runes := []rune(lineText)
+		curLineStart := lineStartOffset
+		lineStartOffset += len(runes) + 1
 
 		pos := 0
 		indent := 0
@@ -111,6 +114,7 @@ func Tokenize(rawSource string) ([]token.Token, *diag.NammaError) {
 
 			// Strings
 			if r == '"' || r == '\'' {
+				startPos := pos
 				quote := r
 				pos++
 				var sb strings.Builder
@@ -165,10 +169,12 @@ func Tokenize(rawSource string) ([]token.Token, *diag.NammaError) {
 					)
 				}
 				tokens = append(tokens, token.Token{
-					Type:   token.STRING,
-					Lexeme: sb.String(),
-					Line:   lineNum,
-					Col:    startCol,
+					Type:      token.STRING,
+					Lexeme:    sb.String(),
+					Line:      lineNum,
+					Col:       startCol,
+					RuneStart: curLineStart + startPos,
+					RuneEnd:   curLineStart + pos,
 				})
 				continue
 			}
@@ -199,11 +205,13 @@ func Tokenize(rawSource string) ([]token.Token, *diag.NammaError) {
 					)
 				}
 				tokens = append(tokens, token.Token{
-					Type:   token.NUMBER,
-					Lexeme: rawNum,
-					NumVal: val,
-					Line:   lineNum,
-					Col:    startCol,
+					Type:      token.NUMBER,
+					Lexeme:    rawNum,
+					NumVal:    val,
+					Line:      lineNum,
+					Col:       startCol,
+					RuneStart: curLineStart + startPos,
+					RuneEnd:   curLineStart + pos,
 				})
 				continue
 			}
@@ -218,17 +226,21 @@ func Tokenize(rawSource string) ([]token.Token, *diag.NammaError) {
 				word := textutil.NormalizeKannadaNFC(string(runes[startPos:pos]))
 				if tt, ok := token.LookupKeyword(word); ok {
 					tokens = append(tokens, token.Token{
-						Type:   tt,
-						Lexeme: word,
-						Line:   lineNum,
-						Col:    startCol,
+						Type:      tt,
+						Lexeme:    word,
+						Line:      lineNum,
+						Col:       startCol,
+						RuneStart: curLineStart + startPos,
+						RuneEnd:   curLineStart + pos,
 					})
 				} else {
 					tokens = append(tokens, token.Token{
-						Type:   token.IDENTIFIER,
-						Lexeme: word,
-						Line:   lineNum,
-						Col:    startCol,
+						Type:      token.IDENTIFIER,
+						Lexeme:    word,
+						Line:      lineNum,
+						Col:       startCol,
+						RuneStart: curLineStart + startPos,
+						RuneEnd:   curLineStart + pos,
 					})
 				}
 				continue
@@ -240,32 +252,32 @@ func Tokenize(rawSource string) ([]token.Token, *diag.NammaError) {
 				next = runes[pos+1]
 			}
 			if r == '=' && next == '=' {
-				tokens = append(tokens, token.Token{Type: token.EQUAL_EQUAL, Lexeme: "==", Line: lineNum, Col: startCol})
+				tokens = append(tokens, token.Token{Type: token.EQUAL_EQUAL, Lexeme: "==", Line: lineNum, Col: startCol, RuneStart: curLineStart + pos, RuneEnd: curLineStart + pos + 2})
 				pos += 2
 				continue
 			}
 			if r == '!' && next == '=' {
-				tokens = append(tokens, token.Token{Type: token.BANG_EQUAL, Lexeme: "!=", Line: lineNum, Col: startCol})
+				tokens = append(tokens, token.Token{Type: token.BANG_EQUAL, Lexeme: "!=", Line: lineNum, Col: startCol, RuneStart: curLineStart + pos, RuneEnd: curLineStart + pos + 2})
 				pos += 2
 				continue
 			}
 			if r == '<' && next == '=' {
-				tokens = append(tokens, token.Token{Type: token.LESS_EQUAL, Lexeme: "<=", Line: lineNum, Col: startCol})
+				tokens = append(tokens, token.Token{Type: token.LESS_EQUAL, Lexeme: "<=", Line: lineNum, Col: startCol, RuneStart: curLineStart + pos, RuneEnd: curLineStart + pos + 2})
 				pos += 2
 				continue
 			}
 			if r == '>' && next == '=' {
-				tokens = append(tokens, token.Token{Type: token.GREATER_EQUAL, Lexeme: ">=", Line: lineNum, Col: startCol})
+				tokens = append(tokens, token.Token{Type: token.GREATER_EQUAL, Lexeme: ">=", Line: lineNum, Col: startCol, RuneStart: curLineStart + pos, RuneEnd: curLineStart + pos + 2})
 				pos += 2
 				continue
 			}
 			if r == '+' && next == '=' {
-				tokens = append(tokens, token.Token{Type: token.PLUS_EQUAL, Lexeme: "+=", Line: lineNum, Col: startCol})
+				tokens = append(tokens, token.Token{Type: token.PLUS_EQUAL, Lexeme: "+=", Line: lineNum, Col: startCol, RuneStart: curLineStart + pos, RuneEnd: curLineStart + pos + 2})
 				pos += 2
 				continue
 			}
 			if r == '-' && next == '=' {
-				tokens = append(tokens, token.Token{Type: token.MINUS_EQUAL, Lexeme: "-=", Line: lineNum, Col: startCol})
+				tokens = append(tokens, token.Token{Type: token.MINUS_EQUAL, Lexeme: "-=", Line: lineNum, Col: startCol, RuneStart: curLineStart + pos, RuneEnd: curLineStart + pos + 2})
 				pos += 2
 				continue
 			}
@@ -328,10 +340,12 @@ func Tokenize(rawSource string) ([]token.Token, *diag.NammaError) {
 				)
 			}
 			tokens = append(tokens, token.Token{
-				Type:   single,
-				Lexeme: string(r),
-				Line:   lineNum,
-				Col:    startCol,
+				Type:      single,
+				Lexeme:    string(r),
+				Line:      lineNum,
+				Col:       startCol,
+				RuneStart: curLineStart + pos,
+				RuneEnd:   curLineStart + pos + 1,
 			})
 			pos++
 		}
