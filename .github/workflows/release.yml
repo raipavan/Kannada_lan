@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Run tests
+        run: go test -v ./...
+
+      - name: Copy wasm_exec.js and build WASM engine
+        run: |
+          GOROOT=$(go env GOROOT)
+          if [ -f "$GOROOT/lib/wasm/wasm_exec.js" ]; then
+            cp "$GOROOT/lib/wasm/wasm_exec.js" internal/playground/static/wasm_exec.js
+          else
+            cp "$GOROOT/misc/wasm/wasm_exec.js" internal/playground/static/wasm_exec.js
+          fi
+          GOOS=js GOARCH=wasm go build -ldflags="-s -w" -o internal/playground/static/namma.wasm ./cmd/wasm
+
+      - name: Cross-compile standalone binaries
+        run: |
+          mkdir -p dist
+          GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o dist/namma-windows-amd64.exe ./cmd/namma
+          GOOS=linux   GOARCH=amd64 go build -ldflags="-s -w" -o dist/namma-linux-amd64 ./cmd/namma
+          GOOS=darwin  GOARCH=amd64 go build -ldflags="-s -w" -o dist/namma-darwin-amd64 ./cmd/namma
+          GOOS=darwin  GOARCH=arm64 go build -ldflags="-s -w" -o dist/namma-darwin-arm64 ./cmd/namma
+          ls -lh dist internal/playground/static/namma.wasm
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*
+            internal/playground/static/namma.wasm

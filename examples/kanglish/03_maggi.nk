@@ -1,0 +1,5 @@
+# 5 ra maggi (Multiplication Table)
+idu sankhye_bele = 5
+
+prati i olage shreni(1, 11):
+    helu(sankhye_bele, "x", i, "=", sankhye_bele * i)

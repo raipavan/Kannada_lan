@@ -1,0 +1,4 @@
+# Namma Kannadada modala program
+idu hesaru = "Karnataka"
+helu("Namaskara", hesaru + "!")
+helu("Kannada aksharagala sankhye:", udda("ಕನ್ನಡ"))

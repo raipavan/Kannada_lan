@@ -1,0 +1,8 @@
+# Patti mattu sankhyegala motta
+idu ankagalu = [75, 88, 92, 61, 95]
+serisu(ankagalu, 84)
+
+helu("Ottu vishayagalu:", udda(ankagalu))
+helu("Ottu motta:", motta(ankagalu))
+helu("Ati hecchu anka:", dodda(ankagalu))
+helu("Ati kadime anka:", chikka(ankagalu))

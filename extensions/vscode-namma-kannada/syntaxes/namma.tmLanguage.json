@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Namma Kannada",
+  "scopeName": "source.namma",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#function-definition" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#builtins" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.namma",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.namma",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.namma",
+              "match": "\\\\[nt\\\\\"']"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.namma",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.namma",
+              "match": "\\\\[nt\\\\\"']"
+            }
+          ]
+        }
+      ]
+    },
+    "function-definition": {
+      "patterns": [
+        {
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(kelsa|karya|ಕೆಲಸ|ಕಾರ್ಯ)(?![\\p{L}\\p{M}\\p{N}_])\\s+([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)",
+          "captures": {
+            "1": { "name": "storage.type.function.namma" },
+            "2": { "name": "entity.name.function.namma" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.namma",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(athava_ondvele|ಅಥವಾ_ಒಂದುವೇಳೆ|ondvele|ಒಂದುವೇಳೆ|aadre|ಆದರೆ|illandre|ಇಲ್ಲಂದ್ರೆ|illadidre|ಇಲ್ಲದಿದ್ದರೆ|iruvavaregu|ಇರುವವರೆಗೆ|prati|ಪ್ರತಿ|olage|ಒಳಗೆ|vapas|ವಾಪಸ್|nillisu|ನಿಲ್ಲಿಸು|munduvari|ಮುಂದುವರಿ)(?![\\p{L}\\p{M}\\p{N}_])"
+        },
+        {
+          "name": "storage.type.namma",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(idu|ಇದು|kelsa|ಕೆಲಸ|karya|ಕಾರ್ಯ)(?![\\p{L}\\p{M}\\p{N}_])"
+        },
+        {
+          "name": "keyword.operator.logical.namma",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(mattu|ಮತ್ತು|athava|ಅಥವಾ|alla|ಅಲ್ಲ)(?![\\p{L}\\p{M}\\p{N}_])"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.namma",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(sari|ಸರಿ|nija|ನಿಜ|tappu|ತಪ್ಪು|sullu|ಸುಳ್ಳು)(?![\\p{L}\\p{M}\\p{N}_])"
+        },
+        {
+          "name": "constant.language.null.namma",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(khali|ಖಾಲಿ)(?![\\p{L}\\p{M}\\p{N}_])"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.namma",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])(helu|ಹೇಳು|kelu|ಕೇಳು|udda|ಉದ್ದ|shreni|ಶ್ರೇಣಿ|sankhye|ಸಂಖ್ಯೆ|pada|ಪದ|vidha|ವಿಧ|serisu|ಸೇರಿಸು|tege|ತೆಗೆ|purnanka|ಪೂರ್ಣಾಂಕ|dodda|ದೊಡ್ಡ|chikka|ಚಿಕ್ಕ|motta|ಮೊತ್ತ|vibhajisu|ವಿಭಜಿಸು|jodisu|ಜೋಡಿಸು|badalisu|ಬದಲಿಸು|ultha|ಉಲ್ಟಾ|kramabaddha|ಕ್ರಮಬದ್ಧ|yadrichhika|ಯಾದೃಚ್ಛಿಕ)(?![\\p{L}\\p{M}\\p{N}_])"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.namma",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])[0-9೦-೯]+\\.[0-9೦-೯]+(?![\\p{L}\\p{M}\\p{N}_])"
+        },
+        {
+          "name": "constant.numeric.integer.namma",
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_])[0-9೦-೯]+(?![\\p{L}\\p{M}\\p{N}_])"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.namma",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.namma",
+          "match": "\\+=|-=|="
+        },
+        {
+          "name": "keyword.operator.arithmetic.namma",
+          "match": "\\+|-|\\*|/|%"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.colon.namma",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.separator.comma.namma",
+          "match": ","
+        }
+      ]
+    }
+  }
+}

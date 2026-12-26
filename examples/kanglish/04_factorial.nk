@@ -1,0 +1,9 @@
+# Factorial kelsa (recursion)
+kelsa factorial(n):
+    ondvele n <= 1:
+        vapas 1
+    illandre:
+        vapas n * factorial(n - 1)
+
+helu("5! =", factorial(5))
+helu("7! =", factorial(7))

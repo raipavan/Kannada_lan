@@ -1,0 +1,9 @@
+namma.exe
+namma
+*.exe
+dist/
+coverage.out
+.DS_Store
+*.log
+internal/playground/static/namma.wasm
+internal/playground/static/wasm_exec.js

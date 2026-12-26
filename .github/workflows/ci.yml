@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Copy wasm_exec.js and build WASM engine
+        run: |
+          GOROOT=$(go env GOROOT)
+          if [ -f "$GOROOT/lib/wasm/wasm_exec.js" ]; then
+            cp "$GOROOT/lib/wasm/wasm_exec.js" internal/playground/static/wasm_exec.js
+          else
+            cp "$GOROOT/misc/wasm/wasm_exec.js" internal/playground/static/wasm_exec.js
+          fi
+          GOOS=js GOARCH=wasm go build -ldflags="-s -w" -o internal/playground/static/namma.wasm ./cmd/wasm
+      - name: Run tests
+        run: go test -v ./...
+      - name: Build native binary
+        run: go build -ldflags="-s -w" -o namma ./cmd/namma

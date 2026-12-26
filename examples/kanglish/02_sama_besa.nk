@@ -1,0 +1,7 @@
+# Sama athava besa sankhye parikshe
+idu sankhye_bele = 14
+
+ondvele sankhye_bele % 2 == 0:
+    helu(sankhye_bele, "ondu sama sankhye")
+illandre:
+    helu(sankhye_bele, "ondu besa sankhye")

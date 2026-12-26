@@ -1,0 +1,18 @@
+# Sankhye Uhisuva Ata (Number Guessing Game)
+idu rahasya = yadrichhika(1, 20)
+idu prayatna = 0
+
+helu("1 rinda 20 ra olage ondu sankhyeyannu uhisi!")
+
+iruvavaregu sari:
+    idu uhisu = sankhye(kelu("Nimma uhu (1-20): "))
+    prayatna += 1
+
+    ondvele uhisu == rahasya:
+        helu("Shabhash! Sariyagi uhisidiri!")
+        helu("Ottu prayatnagalu:", prayatna)
+        nillisu
+    athava_ondvele uhisu < rahasya:
+        helu("Dodda sankhye prayatnisi!")
+    illandre:
+        helu("Chikka sankhye prayatnisi!")

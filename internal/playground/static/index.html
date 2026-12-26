@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namma Kannada | ನಮ್ಮ ಕನ್ನಡ — Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="flag-bar">
+        <span class="flag-yellow"></span>
+        <span class="flag-red"></span>
+      </div>
+      <div>
+        <h1>Namma Kannada <span class="kn-title">| ನಮ್ಮ ಕನ್ನಡ</span></h1>
+        <p class="subtitle">Standalone Bytecode VM • Zero Node.js • WebAssembly</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="example-select" aria-label="Choose example"></select>
+      <div class="segmented" role="group" aria-label="Script mode">
+        <button id="script-kn" class="seg-btn active" type="button">ಕನ್ನಡ</button>
+        <button id="script-kanglish" class="seg-btn" type="button">Kanglish</button>
+      </div>
+      <select id="error-lang" aria-label="Error language">
+        <option value="both">Errors: ಕನ್ನಡ + EN</option>
+        <option value="kn">Errors: ಕನ್ನಡ</option>
+        <option value="en">Errors: English</option>
+      </select>
+      <button id="share-btn" class="btn secondary" type="button">Share</button>
+      <button id="run-btn" class="btn primary" type="button" disabled>Loading VM...</button>
+    </div>
+  </header>
+
+  <section class="palette" aria-label="Quick insert keywords">
+    <span class="palette-label">Quick Insert:</span>
+    <div id="keyword-chips" class="chips"></div>
+  </section>
+
+  <main class="workspace">
+    <section class="panel editor-panel">
+      <div class="panel-header">
+        <span class="panel-title">main.nk</span>
+        <span class="hint">Ctrl+Enter to Run • Tab = 4 spaces</span>
+      </div>
+      <div class="editor-wrap">
+        <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+        <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+      </div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-header">
+        <div class="tabs">
+          <button id="tab-console" class="tab active" type="button">Output | ಫಲಿತಾಂಶ</button>
+          <button id="tab-bytecode" class="tab" type="button">Bytecode | ಬೈಟ್‌ಕೋಡ್</button>
+        </div>
+        <button id="clear-btn" class="btn tiny" type="button">Clear</button>
+      </div>
+
+      <div id="console-view" class="console-view">
+        <div id="console-output" class="console-output">
+          <div class="status-line">Initializing Namma Kannada WebAssembly VM...</div>
+        </div>
+        <form id="input-form" class="input-bar hidden">
+          <span id="input-prompt" class="input-prompt"></span>
+          <input id="input-field" type="text" placeholder="Type input and press Enter..." />
+          <button type="submit" class="btn primary tiny">Send</button>
+        </form>
+      </div>
+
+      <pre id="bytecode-view" class="bytecode-view hidden"></pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="wasm_exec.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

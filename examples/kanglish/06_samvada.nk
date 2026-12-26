@@ -1,0 +1,6 @@
+# Samvadatmaka program (Interactive)
+idu hesaru = kelu("Nimma hesaru enu? ")
+idu vayassu = sankhye(kelu("Nimma vayassu eshtu? "))
+
+helu("Namaskara", hesaru + "!")
+helu("Mundina varsha nimage", vayassu + 1, "varsha tumbuttade.")
